@@ -26,6 +26,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "perfil/index.html",
+      "use": "@vercel/static"
+    },
+    {
       "src": "api/notify.js",
       "use": "@vercel/node"
     },
@@ -106,6 +110,10 @@
     {
       "src": "/sponsors",
       "dest": "/sponsors/index.html"
+    },
+    {
+      "src": "/perfil/?",
+      "dest": "/perfil/index.html"
     },
     {
       "src": "/og-image.png",
