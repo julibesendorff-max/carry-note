@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tu perfil inversor · Carry Note</title>
+<meta name="description" content="Descubrí qué tipo de inversor sos de verdad: capacidad, horizonte y tolerancia. 11 preguntas, 3 minutos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.thecarrynote.com/perfil/">
+<meta property="og:title" content="¿Qué tipo de inversor sos de verdad?">
+<meta property="og:description" content="11 preguntas, 3 minutos. Descubrí tu perfil inversor real.">
+<meta property="og:image" content="https://www.thecarrynote.com/og-image.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.thecarrynote.com/og-image.png?v=3">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;900&display=swap">
+<style>
+/* Layout: cuestionario de una columna pensado para celular; tres bloques (capacidad,
+   horizonte, tolerancia) y el resultado al final. Una sola familia, como la marca. */
+:root{
+  --papel:#ffffff; --niebla:#f3f7fd; --linea:#dbe5f3; --linea2:#c7d5ec;
+  --noche:#0a1f44; --gris:#5d6f8c; --azul:#1434cb; --azul-suave:#e9effc;
+  --coral:#e87054; --verde:#0c8a5c; --ambar:#c4800c; --rojo:#c43030;
+  --f:"Source Sans 3","Source Sans Pro","Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--niebla);color:var(--noche);font-family:var(--f);font-size:17px;line-height:1.5}
+.w{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--papel);border-bottom:1px solid var(--linea);padding-block:22px 26px}
+.marca{display:inline-block;font-weight:900;letter-spacing:.06em;font-size:14px;border-bottom:3px solid var(--azul);padding-bottom:3px}
+h1{font-weight:900;font-size:clamp(32px,7vw,44px);line-height:1.05;letter-spacing:-.01em;margin:18px 0 8px;text-wrap:balance}
+.intro{color:var(--gris);margin:0}
+.intro b{color:var(--noche)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:14px;font-weight:600;background:var(--azul-suave);color:var(--azul);border-radius:999px;padding:4px 12px}
+
+.progreso{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(243,247,253,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--niebla)}
+.progreso .w{display:flex;align-items:center;gap:12px;padding-block:10px}
+.barra{flex:1;height:8px;border-radius:4px;background:var(--linea);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--azul);transition:width .25s}
+.progreso span{font-weight:700;font-size:14px;color:var(--gris);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+section.bloque{padding-block:28px 6px}
+.bloque-h{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--azul);color:#fff;font-weight:900;display:grid;place-items:center}
+.bloque-h h2{margin:0;font-weight:900;font-size:24px;line-height:1.15}
+.bloque-h p{margin:2px 0 0;color:var(--gris);font-size:15px}
+
+fieldset{border:1px solid var(--linea);background:var(--papel);border-radius:16px;padding:18px 18px 14px;margin:0 0 14px}
+legend{font-weight:700;font-size:18px;padding:0;margin-bottom:12px;float:left;width:100%}
+legend + *{clear:both}
+.ops{display:grid;gap:8px}
+.op{display:flex;gap:12px;align-items:center;border:1.5px solid var(--linea);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--papel);transition:border-color .15s,background .15s}
+.op:hover{border-color:var(--linea2)}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--linea2);display:grid;place-items:center}
+.op .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--azul);transform:scale(0);transition:transform .15s}
+.op:has(input:checked){border-color:var(--azul);background:var(--azul-suave)}
+.op:has(input:checked) .dot{border-color:var(--azul)}
+.op:has(input:checked) .dot::after{transform:scale(1)}
+.op:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.ayuda{font-size:14px;color:var(--gris);margin:10px 0 0}
+
+.acciones{padding-block:18px 40px}
+.btn{font-family:var(--f);font-weight:900;font-size:18px;border:0;border-radius:14px;padding:16px 22px;background:var(--azul);color:#fff;cursor:pointer;width:100%}
+.btn[disabled]{background:#a9b6d6;cursor:not-allowed}
+.btn.sec{background:var(--papel);color:var(--azul);border:2px solid var(--azul)}
+.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.falta{color:var(--gris);font-size:14px;text-align:center;margin-top:10px}
+
+/* resultado */
+#resultado{padding-block:8px 48px;scroll-margin-top:64px}
+.res{background:var(--papel);border:1px solid var(--linea);border-radius:20px;overflow:hidden}
+.res-top{padding:24px 22px;background:var(--noche);color:#fff}
+.res-top .k{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.res-top h2{margin:6px 0 0;font-weight:900;font-size:clamp(30px,8vw,42px);line-height:1.05}
+.res-top p{margin:10px 0 0;opacity:.85}
+.vars{padding:20px 22px;display:grid;gap:16px}
+.var .fila{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.var .fila span:last-child{font-weight:900}
+.niv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.niv i{height:10px;border-radius:5px;background:var(--linea)}
+.var p{margin:6px 0 0;color:var(--gris);font-size:15px}
+.limita{margin:0 22px 18px;padding:14px 16px;border-radius:14px;background:#fff6f3;border:1px solid #f6d5cb}
+.limita b{color:var(--coral)}
+.encaja{margin:0 22px 20px}
+.encaja h3{margin:0 0 6px;font-size:18px;font-weight:900}
+.encaja p{margin:0;color:var(--gris)}
+.enviar{padding:0 22px 22px;display:grid;gap:10px}
+.enviar a.btn{display:block;text-align:center;text-decoration:none;background:var(--verde)}
+.nota{color:var(--gris);font-size:13px;text-align:center;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="w">
+    <div class="marca">CARRY NOTE</div>
+    <h1>¿Qué tipo de inversor sos de verdad?</h1>
+    <p class="intro">Tu perfil no sale de cómo te sentís hoy. Sale de tu situación, de cuándo vas a necesitar la plata y de cómo reaccionás cuando el mercado baja. Respondé con honestidad: <b>no hay respuestas buenas ni malas</b>, y cuanto más real seas, mejor va a quedar armada tu cartera.</p>
+    <div class="chips"><span class="chip">3 minutos</span><span class="chip">11 preguntas</span><span class="chip">Nada se guarda hasta que lo envíes</span></div>
+  </div>
+</header>
+
+<div class="progreso" aria-hidden="true"><div class="w"><div class="barra"><i id="barra"></i></div><span id="cuenta">0 de 11</span></div></div>
+
+<main class="w">
+<form id="form" novalidate>
+
+<section class="bloque">
+  <div class="bloque-h"><div class="num">1</div><div><h2>Tu capacidad de riesgo</h2><p>Cuánto podrías perder sin que se complique tu vida.</p></div></div>
+
+  <fieldset><legend>¿Cómo son tus ingresos?</legend><div class="ops">
+    <label class="op"><input type="radio" name="ingresos" value="2" data-txt="Estables y crecientes"><span class="dot"></span>Estables y crecientes</label>
+    <label class="op"><input type="radio" name="ingresos" value="1" data-txt="Estables"><span class="dot"></span>Estables, sin grandes cambios</label>
+    <label class="op"><input type="radio" name="ingresos" value="0" data-txt="Variables o inestables"><span class="dot"></span>Variables o inestables</label>
+  </div></fieldset>
+
+  <fieldset><legend>¿Tenés un fondo de emergencia aparte de esta inversión?</legend><div class="ops">
+    <label class="op"><input type="radio" name="fondo" value="2" data-txt="6 meses o más de gastos"><span class="dot"></span>Sí, de 6 meses o más de gastos</label>
+    <label class="op"><input type="radio" name="fondo" value="1" data-txt="Entre 3 y 6 meses"><span class="dot"></span>Sí, de entre 3 y 6 meses</label>
+    <label class="op"><input type="radio" name="fondo" value="0" data-txt="Menos de 3 meses o no tiene"><span class="dot"></span>Menos de 3 meses, o no tengo</label>
+  </div></fieldset>
+
+  <fieldset><legend>¿Tenés deudas de consumo? (tarjeta, préstamos personales)</legend><div class="ops">
+    <label class="op"><input type="radio" name="deudas" value="2" data-txt="Sin deudas de consumo"><span class="dot"></span>No tengo</label>
+    <label class="op"><input type="radio" name="deudas" value="1" data-txt="Deudas bajas y controladas"><span class="dot"></span>Sí, pero bajas y las pago sin problema</label>
+    <label class="op"><input type="radio" name="deudas" value="0" data-txt="Deudas con tasa alta"><span class="dot"></span>Sí, y me pesan o tienen tasa alta</label>
+  </div></fieldset>
+
+  <fieldset><legend>¿Alguien depende económicamente de vos?</legend><div class="ops">
+    <label class="op"><input type="radio" name="dependientes" value="2" data-txt="Nadie"><span class="dot"></span>No</label>
+    <label class="op"><input type="radio" name="dependientes" value="1" data-txt="Una persona"><span class="dot"></span>Sí, una persona</label>
+    <label class="op"><input type="radio" name="dependientes" value="0" data-txt="Varias personas"><span class="dot"></span>Sí, varias personas</label>
+  </div></fieldset>
+
+  <fieldset><legend>¿Qué edad tenés?</legend><div class="ops">
+    <label class="op"><input type="radio" name="edad" value="2" data-txt="Hasta 35 años"><span class="dot"></span>Hasta 35 años</label>
+    <label class="op"><input type="radio" name="edad" value="1" data-txt="Entre 36 y 55 años"><span class="dot"></span>Entre 36 y 55 años</label>
+    <label class="op"><input type="radio" name="edad" value="0" data-txt="56 años o más"><span class="dot"></span>56 años o más</label>
+  </div></fieldset>
+
+  <fieldset><legend>¿Qué parte de tus ahorros totales vas a invertir?</legend><div class="ops">
+    <label class="op"><input type="radio" name="parte" value="2" data-txt="Menos del 25%"><span class="dot"></span>Menos de un cuarto</label>
+    <label class="op"><input type="radio" name="parte" value="1" data-txt="Entre 25% y 50%"><span class="dot"></span>Entre un cuarto y la mitad</label>
+    <label class="op"><input type="radio" name="parte" value="0" data-txt="Más del 50%"><span class="dot"></span>Más de la mitad</label>
+  </div></fieldset>
+</section>
+
+<section class="bloque">
+  <div class="bloque-h"><div class="num">2</div><div><h2>Tu horizonte</h2><p>Cuándo vas a necesitar esta plata.</p></div></div>
+
+  <fieldset><legend>¿Cuándo podrías necesitar esta plata?</legend><div class="ops">
+    <label class="op"><input type="radio" name="horizonte" value="0" data-txt="En menos de 2 años"><span class="dot"></span>En menos de 2 años</label>
+    <label class="op"><input type="radio" name="horizonte" value="1" data-txt="Entre 2 y 5 años"><span class="dot"></span>Entre 2 y 5 años</label>
+    <label class="op"><input type="radio" name="horizonte" value="2" data-txt="En más de 5 años"><span class="dot"></span>En más de 5 años</label>
+  </div>
+  <p class="ayuda">Pensá en la fecha más temprana posible, no en la ideal.</p></fieldset>
+</section>
+
+<section class="bloque">
+  <div class="bloque-h"><div class="num">3</div><div><h2>Tu tolerancia</h2><p>Cómo reaccionás de verdad cuando baja. Acá la honestidad es clave.</p></div></div>
+
+  <fieldset><legend>¿Alguna vez vendiste una inversión por miedo a que siguiera bajando?</legend><div class="ops">
+    <label class="op"><input type="radio" name="vendio" value="0" data-txt="Sí, vendió por miedo"><span class="dot"></span>Sí</label>
+    <label class="op"><input type="radio" name="vendio" value="2" data-txt="No, aguantó caídas"><span class="dot"></span>No, pasé caídas y no vendí</label>
+    <label class="op"><input type="radio" name="vendio" value="1" data-nuevo="1" data-txt="Nunca invirtió"><span class="dot"></span>Nunca invertí</label>
+  </div></fieldset>
+
+  <fieldset><legend>¿Cada cuánto mirás (o mirarías) tus inversiones?</legend><div class="ops">
+    <label class="op"><input type="radio" name="mira" value="0" data-txt="Todos los días"><span class="dot"></span>Todos los días</label>
+    <label class="op"><input type="radio" name="mira" value="1" data-txt="Una vez por semana"><span class="dot"></span>Una vez por semana</label>
+    <label class="op"><input type="radio" name="mira" value="2" data-txt="Una vez por mes o menos"><span class="dot"></span>Una vez por mes o menos</label>
+  </div></fieldset>
+
+  <fieldset><legend>Cuando una inversión tuya baja, ¿cómo te sentís?</legend><div class="ops">
+    <label class="op"><input type="radio" name="ansiedad" value="0" data-txt="Mucha ansiedad"><span class="dot"></span>Me genera mucha ansiedad, me cuesta dormir</label>
+    <label class="op"><input type="radio" name="ansiedad" value="1" data-txt="Algo incómodo, pero no hace nada"><span class="dot"></span>Me incomoda, pero no hago nada</label>
+    <label class="op"><input type="radio" name="ansiedad" value="2" data-txt="No le afecta"><span class="dot"></span>No me afecta</label>
+  </div></fieldset>
+
+  <fieldset><legend>Si tu inversión de $1.000.000 pasa a valer $800.000 en tres meses, ¿qué hacés?</legend><div class="ops">
+    <label class="op"><input type="radio" name="caida" value="0" data-txt="Vende para no perder más"><span class="dot"></span>Vendo para no perder más</label>
+    <label class="op"><input type="radio" name="caida" value="1" data-txt="Espera"><span class="dot"></span>Espero a que se recupere</label>
+    <label class="op"><input type="radio" name="caida" value="2" data-txt="Compra más"><span class="dot"></span>Aprovecho y compro más</label>
+  </div></fieldset>
+</section>
+
+<div class="acciones">
+  <button type="submit" class="btn" id="ver" disabled>Ver mi perfil</button>
+  <p class="falta" id="falta">Te faltan 11 preguntas</p>
+</div>
+</form>
+
+<section id="resultado" hidden aria-live="polite"></section>
+</main>
+
+<script>
+(function(){
+  var CAP = ["ingresos","fondo","deudas","dependientes","edad","parte"];
+  var HOR = ["horizonte"];
+  var TOL = ["vendio","mira","ansiedad","caida"];
+  var TODAS = CAP.concat(HOR, TOL);
+  var form = document.getElementById("form");
+  var btn = document.getElementById("ver");
+  var falta = document.getElementById("falta");
+  var res = document.getElementById("resultado");
+
+  function val(n){ var el = form.querySelector('input[name="'+n+'"]:checked'); return el ? el : null; }
+  function respondidas(){ return TODAS.filter(function(n){ return val(n); }).length; }
+
+  function actualizar(){
+    var r = respondidas();
+    document.getElementById("barra").style.width = (r/TODAS.length*100) + "%";
+    document.getElementById("cuenta").textContent = r + " de " + TODAS.length;
+    var q = TODAS.length - r;
+    btn.disabled = q > 0;
+    falta.textContent = q > 0 ? ("Te " + (q === 1 ? "falta 1 pregunta" : "faltan " + q + " preguntas")) : "¡Listo! Ya podés ver tu perfil.";
+  }
+  form.addEventListener("change", actualizar);
+
+  function suma(lista){ return lista.reduce(function(s,n){ return s + Number(val(n).value); }, 0); }
+  function nivelCap(p){ return p >= 9 ? 2 : (p >= 5 ? 1 : 0); }     // 0 a 12
+  function nivelTol(p, nuevo){ var n = p >= 6 ? 2 : (p >= 3 ? 1 : 0); return nuevo ? Math.min(n, 1) : n; } // 0 a 8
+
+  var NOM_CAP = ["Baja","Media","Alta"], NOM_HOR = ["Corto","Medio","Largo"], NOM_TOL = ["Baja","Media","Alta"];
+  var COL = ["var(--rojo)","var(--ambar)","var(--verde)"];
+
+  function perfil(c, h, t){
+    var v = [c, h, t], min = Math.min(c, h, t);
+    var ceros = v.filter(function(x){ return x === 0; }).length;
+    var dos = v.filter(function(x){ return x === 2; }).length;
+    if (min === 0) return ceros >= 2 ? "Conservador" : "Moderado-Conservador";
+    if (min === 1) return dos >= 2 ? "Moderado-Agresivo" : "Moderado";
+    return "Agresivo";
+  }
+  var TEXTO = {
+    "Conservador": "Lo más importante para vos es no perder plata y tenerla disponible. La cartera tiene que priorizar liquidez y renta fija de corto plazo.",
+    "Moderado-Conservador": "Podés asumir algo de riesgo, pero una parte de tu situación pide cuidado. La base es renta fija, con una porción chica en acciones o ETFs.",
+    "Moderado": "Buscás crecer por encima de la inflación aceptando altibajos moderados. Un mix equilibrado entre bonos, fondos y algo de acciones o ETFs.",
+    "Moderado-Agresivo": "Tenés margen para buscar crecimiento y bancar caídas. La mayor parte puede ir a acciones, CEDEARs y ETFs, con una base de renta fija.",
+    "Agresivo": "Tu situación, tu horizonte y tu reacción ante las caídas acompañan. Podés priorizar acciones, CEDEARs y ETFs pensando en el largo plazo."
+  };
+  var LIMITA = {
+    cap: "Tu <b>capacidad</b> es lo que más limita: tu situación financiera hoy no permite asumir mucho riesgo. Armar o completar el fondo de emergencia, o bajar deudas, cambiaría tu perfil.",
+    hor: "Tu <b>horizonte</b> es lo que más limita: si vas a necesitar la plata pronto, no conviene exponerla a caídas de las que no tenga tiempo de recuperarse.",
+    tol: "Tu <b>tolerancia</b> es lo que más limita: si una caída te lleva a vender, la cartera tiene que respetar eso. Vender en la baja es lo que convierte una caída en pérdida."
+  };
+
+  function barra(nivel){
+    var h = '<div class="niv">';
+    for (var i = 0; i < 3; i++) h += '<i style="background:' + (i <= nivel ? COL[nivel] : "var(--linea)") + '"></i>';
+    return h + '</div>';
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (respondidas() < TODAS.length) return;
+    var pc = suma(CAP), pt = suma(TOL);
+    var nuevo = !!val("vendio").getAttribute("data-nuevo");
+    var c = nivelCap(pc), h = Number(val("horizonte").value), t = nivelTol(pt, nuevo);
+    var p = perfil(c, h, t);
+    var min = Math.min(c, h, t);
+    var lim = [];
+    if (c === min) lim.push("cap"); if (h === min) lim.push("hor"); if (t === min) lim.push("tol");
+    var limHtml = (min < 2) ? lim.map(function(k){ return LIMITA[k]; }).join("<br><br>") : "Ninguna variable te limita: las tres están alineadas.";
+
+    // resumen para enviar
+    var lineas = ["Mi perfil inversor (Carry Note): " + p, "",
+      "Capacidad: " + NOM_CAP[c] + " · Horizonte: " + NOM_HOR[h] + " · Tolerancia: " + NOM_TOL[t] + (nuevo ? " (nunca invertí)" : ""), "",
+      "Mis respuestas:"];
+    var preguntas = {ingresos:"Ingresos", fondo:"Fondo de emergencia", deudas:"Deudas", dependientes:"Dependientes", edad:"Edad", parte:"Parte de ahorros a invertir",
+      horizonte:"Necesito la plata", vendio:"Vendí por miedo", mira:"Miro la cartera", ansiedad:"Cuando baja", caida:"Si cae 20%"};
+    TODAS.forEach(function(n){ lineas.push("• " + preguntas[n] + ": " + val(n).getAttribute("data-txt")); });
+    var resumen = lineas.join("\n");
+
+    res.innerHTML =
+      '<div class="res">' +
+        '<div class="res-top"><div class="k">Tu perfil</div><h2></h2><p></p></div>' +
+        '<div class="vars">' +
+          '<div class="var"><div class="fila"><span>Capacidad de riesgo</span><span>' + NOM_CAP[c] + '</span></div>' + barra(c) + '<p>Cuánto podés perder sin que se complique tu vida.</p></div>' +
+          '<div class="var"><div class="fila"><span>Horizonte</span><span>' + NOM_HOR[h] + '</span></div>' + barra(h) + '<p>Cuándo vas a necesitar la plata.</p></div>' +
+          '<div class="var"><div class="fila"><span>Tolerancia</span><span>' + NOM_TOL[t] + (nuevo ? ' (sin probar)' : '') + '</span></div>' + barra(t) + '<p>' + (nuevo ? 'Como nunca invertiste, todavía no sabés cuánto bancás una caída. Por eso no la contamos como alta.' : 'Cómo reaccionás cuando el mercado baja.') + '</p></div>' +
+        '</div>' +
+        '<div class="limita">' + limHtml + '</div>' +
+        '<div class="encaja"><h3>La regla de oro</h3><p>Tu perfil lo define la variable más restrictiva. Si una de las tres no acompaña, la cartera tiene que respetarla, porque si no la bancás vas a vender en el peor momento.</p></div>' +
+        '<div class="enviar">' +
+          '<a class="btn" id="wa" target="_blank" rel="noopener">Enviar mis respuestas por WhatsApp</a>' +
+          '<button type="button" class="btn sec" id="copiar">Copiar mis respuestas</button>' +
+          '<button type="button" class="btn sec" id="rehacer">Cambiar respuestas</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="nota">Este cuestionario es orientativo y no reemplaza el test de perfil de tu broker. Tu perfil cambia con tu vida: si cambia tu trabajo, tu familia o tus deudas, volvé a hacerlo.</p>';
+    res.querySelector("h2").textContent = p;
+    res.querySelector(".res-top p").textContent = TEXTO[p];
+    document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(resumen);
+
+    var cop = document.getElementById("copiar");
+    cop.addEventListener("click", function(){
+      function ok(){ cop.textContent = "Copiado"; setTimeout(function(){ cop.textContent = "Copiar mis respuestas"; }, 1800); }
+      function fallback(){
+        var ta = document.createElement("textarea"); ta.value = resumen; ta.setAttribute("readonly", "");
+        ta.style.width = "100%"; ta.style.minHeight = "220px"; ta.style.marginTop = "8px"; ta.style.font = "inherit";
+        cop.after(ta); ta.focus(); ta.select(); cop.textContent = "Seleccioná el texto y copialo";
+      }
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(resumen).then(ok, fallback); else fallback(); }
+      catch(e){ fallback(); }
+    });
+    document.getElementById("rehacer").addEventListener("click", function(){
+      res.hidden = true; form.hidden = false; window.scrollTo({top: 0, behavior: "smooth"});
+    });
+
+    form.hidden = true; res.hidden = false;
+    res.scrollIntoView({behavior: "smooth", block: "start"});
+  });
+
+  actualizar();
+})();
+</script>
+
+</body>
+</html>
