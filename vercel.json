@@ -50,6 +50,23 @@
       "use": "@vercel/node"
     },
     {
+      "src": "api/ig-image.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "fonts/**"
+        ]
+      }
+    },
+    {
+      "src": "api/ig-publish.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "api/admin.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "og-image.png",
       "use": "@vercel/static"
     },
@@ -90,6 +107,18 @@
     {
       "src": "/api/auto-stocks",
       "dest": "/api/auto-stocks.js"
+    },
+    {
+      "src": "/api/ig-image",
+      "dest": "/api/ig-image.js"
+    },
+    {
+      "src": "/api/ig-publish",
+      "dest": "/api/ig-publish.js"
+    },
+    {
+      "src": "/api/admin",
+      "dest": "/api/admin.js"
     },
     {
       "src": "/diagnostico",

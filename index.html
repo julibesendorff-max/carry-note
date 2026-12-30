@@ -2455,7 +2455,7 @@ if('serviceWorker' in navigator) {
 <script>
 const SUPABASE_URL = 'https://fhswsvjkkmnhlbdnozoe.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZoc3dzdmpra21uaGxiZG5vem9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ3MzA5OTQsImV4cCI6MjA5MDMwNjk5NH0.eKxP2ltiL1uB2NpoIzOD4O6bYKyXvsCs4bEaflXd1O0';
-const EDITOR_PIN   = 'carrynote2025';
+let editorPin = '';   // se valida en el servidor (/api/admin); ya no está en el código
 const FINNHUB_KEY  = 'd74n2ihr01qg1eo64720d74n2ihr01qg1eo6472g';
 
 // ── API KEY HELPER ───────────────────────────────────────
@@ -2668,13 +2668,18 @@ async function loadNotes() {
     if(el) el.textContent = 'Las notas aparecerán aquí pronto.';
   }
 }
+async function adminApi(action, extra) {
+  const res = await fetch('/api/admin', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(Object.assign({pin: editorPin, action: action}, extra||{}))});
+  const j = await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(j.error || ('HTTP '+res.status));
+  return j;
+}
 async function saveNote(note) {
-  const res = await sbFetch('/rest/v1/notes', {method:'POST', headers:{'Prefer':'return=representation'}, body:JSON.stringify(note)});
-  if(!res.ok){const e=await res.json();throw new Error(JSON.stringify(e));}
-  return await res.json();
+  return await adminApi('note_create', {note: note});
 }
 async function deleteNote(id) {
-  await sbFetch('/rest/v1/notes?id=eq.'+id, {method:'DELETE'});
+  await adminApi('note_delete', {id: id});
 }
 // ── RENDER ────────────────────────────────────────────────────
 function renderNotes() {
@@ -2797,8 +2802,11 @@ document.querySelectorAll('.nav-strip a').forEach(a => {
 function showLogin(){document.getElementById('loginModal').classList.add('open');document.getElementById('editorPin').focus();}
 function closeLogin(){document.getElementById('loginModal').classList.remove('open');}
 document.getElementById('editorPin').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();if(e.key==='Escape')closeLogin();});
-function doLogin() {
-  if(document.getElementById('editorPin').value===EDITOR_PIN){
+async function doLogin() {
+  var _pin = document.getElementById('editorPin').value;
+  var _ok = false;
+  try { editorPin = _pin; await adminApi('login'); _ok = true; } catch(e) { editorPin = ''; }
+  if(_ok){
     isEditor=true;
     closeLogin();
     document.getElementById('editorBar').classList.add('visible');
@@ -3055,7 +3063,7 @@ async function sendNewsletter(title, subtitle) {
     await fetch('/api/notify', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({pin: 'carrynote2025', title, subtitle})
+      body: JSON.stringify({pin: editorPin, title, subtitle})
     });
   } catch(e) {
     console.log('Newsletter error:', e);
@@ -4759,12 +4767,7 @@ async function updateView2(id) {
         var rd = new FileReader(); rd.onload = function(e){resolve(e.target.result);}; rd.readAsDataURL(imgInput3.files[0]);
       });
     }
-    var res = await sbFetch('/rest/v1/views?id=eq.'+id, {
-      method:'PATCH',
-      headers:{'Prefer':'return=minimal'},
-      body:JSON.stringify(payload3)
-    });
-    if(!res.ok) throw new Error('Error al actualizar');
+    await adminApi('view_save', {id: id, data: payload3});
     document.getElementById('viewTicker2').value = '';
     document.getElementById('viewBody2').value = '';
     if(statusEl){statusEl.textContent='✓ View actualizado.';statusEl.style.color='var(--green)';statusEl.style.display='block';}
@@ -4829,8 +4832,7 @@ async function publishView2() {
         rd.readAsDataURL(imgInput.files[0]);
       });
     }
-    var res=await sbFetch('/rest/v1/views',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify(payload)});
-    if(!res.ok)throw new Error('Error al guardar');
+    await adminApi('view_save', {data: payload});
     document.getElementById('viewTicker2').value='';
     document.getElementById('viewBody2').value='';
     clearViewImage();
@@ -6776,7 +6778,7 @@ function buildViewCard(v){
     '</div>'+
   '</div>';
 }
-async function deleteView(id){if(!confirm('¿Eliminar este view?'))return;await sbFetch('/rest/v1/views?id=eq.'+id,{method:'DELETE'});loadViews();}
+async function deleteView(id){if(!confirm('¿Eliminar este view?'))return;await adminApi('view_delete',{id:id});loadViews();}
 async function generateView(){
   var ticker=document.getElementById('viewTicker').value.trim().toUpperCase();
   var market=document.getElementById('viewMarket').value;
@@ -6827,8 +6829,7 @@ async function publishView(){
   var statusEl=document.getElementById('viewStatus');
   if(!ticker||!body){alert('Completá ticker y análisis.');return;}
   try{
-    var res=await sbFetch('/rest/v1/views',{method:'POST',headers:{'Prefer':'return=minimal'},body:JSON.stringify({ticker,market,bias,timeframe:tf,body})});
-    if(!res.ok)throw new Error('Error al guardar');
+    await adminApi('view_save',{data:{ticker,market,bias,timeframe:tf,body}});
     document.getElementById('viewTicker').value='';document.getElementById('viewBody').value='';
     statusEl.textContent='✓ View publicado.';statusEl.style.color='var(--green)';statusEl.style.display='block';
     loadViews();
@@ -7036,7 +7037,7 @@ function downloadPDF(){
 }
 // ── NEWSLETTER ────────────────────────────────────────────────
 async function sendNewsletter(title, subtitle){
-  try{await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:'carrynote2025',title,subtitle})});}catch(e){}
+  try{await fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:editorPin,title,subtitle})});}catch(e){}
 }
 async function subscribeNewsletter(){
   var email=document.getElementById('nlEmail').value.trim();

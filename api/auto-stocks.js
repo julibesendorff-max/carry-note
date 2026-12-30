@@ -9,6 +9,8 @@
 //
 // Requiere: ANTHROPIC_KEY (ya configurada).
 
+import { insertarNota } from '../lib/db.js';
+
 const NOTAS_POR_DIA = 1;
 const AUTO_PUBLISH  = true;
 
@@ -242,12 +244,8 @@ Buscá noticias recientes de la empresa antes de escribir.${nota_repetida}`;
   // Disclaimer propio de análisis de acciones
   nota.body += `<div style="margin-top:1.5rem;padding:0.9rem 1.1rem;border:1px solid #e8c8c8;border-left:3px solid #c62036;background:#fff8f8;font-size:0.8rem;color:#6b4a3a;line-height:1.6">Análisis de carácter informativo y educativo elaborado con datos de mercado al ${hoy}. No constituye recomendación de compra o venta ni asesoramiento financiero. Las decisiones de inversión son responsabilidad exclusiva del inversor.</div>`;
 
-  const ins = await sb('/rest/v1/notes', {
-    method: 'POST',
-    headers: { Prefer: 'return=minimal' },
-    body: JSON.stringify(nota)
-  });
-  if (!ins.ok) return { ok: false, ticker: emp.t, reason: 'Supabase ' + ins.status };
+  try { await insertarNota(nota); }
+  catch (e) { return { ok: false, ticker: emp.t, reason: String(e.message || e).slice(0, 120) }; }
 
   return { ok: true, ticker: emp.t, title: nota.title };
 }

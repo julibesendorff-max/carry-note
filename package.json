@@ -1,0 +1,9 @@
+{
+  "name": "carry-note",
+  "private": true,
+  "dependencies": {
+    "satori": "0.12.2",
+    "@resvg/resvg-js": "2.6.2",
+    "jpeg-js": "0.4.4"
+  }
+}

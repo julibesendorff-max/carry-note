@@ -1,10 +1,10 @@
 // api/notify.js — Alerta automática a suscriptores cuando se publica un análisis
-// Requiere: RESEND_API_KEY y SUPABASE_URL + SUPABASE_KEY en variables de entorno de Vercel
+// Requiere: RESEND_API_KEY, EDITOR_PIN y DB_ADMIN_SECRET en Vercel.
+// La lista de mails se lee con una función protegida de Supabase (ya no es pública).
+
+import { adminRpc, pinOk } from '../lib/db.js';
 
 const RESEND_KEY = process.env.RESEND_API_KEY || '';
-const SB_URL = process.env.SUPABASE_URL || '';
-const SB_KEY = process.env.SUPABASE_KEY || '';
-const PIN = process.env.NOTIFY_PIN || 'carrynote2025';
 const FROM = 'Carry Note <newsletter@thecarrynote.com>';
 const PORTAL_URL = 'https://thecarrynote.com';
 
@@ -16,24 +16,15 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const { pin, title, subtitle } = req.body || {};
-  if (pin !== PIN) return res.status(401).json({ error: 'No autorizado' });
+  if (!pinOk(pin)) return res.status(401).json({ error: 'No autorizado' });
   if (!title) return res.status(400).json({ error: 'Falta título' });
   if (!RESEND_KEY) return res.status(500).json({ error: 'RESEND_API_KEY no configurada' });
 
   // 1. Fetch subscribers from Supabase
   let emails = [];
   try {
-    const sbRes = await fetch(`${SB_URL}/rest/v1/subscribers?select=email`, {
-      headers: {
-        'apikey': SB_KEY,
-        'Authorization': `Bearer ${SB_KEY}`,
-        'Content-Type': 'application/json',
-      }
-    });
-    if (sbRes.ok) {
-      const data = await sbRes.json();
-      emails = data.map(r => r.email).filter(Boolean);
-    }
+    const data = await adminRpc('admin_subscribers');
+    emails = (data || []).filter(Boolean);
   } catch (e) {
     console.error('Error fetching subscribers:', e);
     return res.status(500).json({ error: 'Error al obtener suscriptores' });
