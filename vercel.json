@@ -54,8 +54,7 @@
       "use": "@vercel/node",
       "config": {
         "includeFiles": [
-          "fonts/**",
-          "node_modules/satori/dist/**"
+          "fonts/**"
         ]
       }
     },
