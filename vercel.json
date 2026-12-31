@@ -67,6 +67,10 @@
       "use": "@vercel/node"
     },
     {
+      "src": "api/ig-stats.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "api/admin.js",
       "use": "@vercel/node"
     },
@@ -123,6 +127,10 @@
     {
       "src": "/api/ig-cron",
       "dest": "/api/ig-cron.js"
+    },
+    {
+      "src": "/api/ig-stats",
+      "dest": "/api/ig-stats.js"
     },
     {
       "src": "/api/admin",
@@ -198,12 +206,36 @@
       "schedule": "0 18 * * 1-5"
     },
     {
-      "path": "/api/ig-cron?tipo=macro",
+      "path": "/api/ig-cron?tipo=macro&h=12",
+      "schedule": "0 15 * * 1-5"
+    },
+    {
+      "path": "/api/ig-cron?tipo=macro&h=13",
       "schedule": "0 16 * * 1-5"
     },
     {
-      "path": "/api/ig-cron?tipo=markets",
+      "path": "/api/ig-cron?tipo=macro&h=14",
+      "schedule": "0 17 * * 1-5"
+    },
+    {
+      "path": "/api/ig-cron?tipo=macro&h=16",
+      "schedule": "0 19 * * 1-5"
+    },
+    {
+      "path": "/api/ig-cron?tipo=markets&h=18",
+      "schedule": "0 21 * * 1-5"
+    },
+    {
+      "path": "/api/ig-cron?tipo=markets&h=19",
       "schedule": "0 22 * * 1-5"
+    },
+    {
+      "path": "/api/ig-cron?tipo=markets&h=20",
+      "schedule": "0 23 * * 1-5"
+    },
+    {
+      "path": "/api/ig-cron?tipo=markets&h=21",
+      "schedule": "0 0 * * 2-6"
     }
   ]
 }

@@ -1,12 +1,13 @@
 // api/ig-cron.js — Carry Note · publica en Instagram en el mejor horario
-// Lo llaman dos crons de lunes a viernes (ver vercel.json):
-//   ?tipo=macro    → nota de la mañana, a la hora del almuerzo (13 h ARG)
-//   ?tipo=markets  → análisis de acciones de la tarde, en el pico de la noche (19 h ARG)
+// Lo llaman crons en varias franjas candidatas (?tipo=...&h=hora ARG, ver vercel.json).
+// Solo publica la franja elegida para hoy según los resultados reales (lib/franjas.js);
+// la última franja del día publica igual si la nota quedó pendiente.
 // Toma la última nota del día de ese tipo que todavía no salió en Instagram,
 // la publica (vía Make) y la marca para no repetirla. No usa IA.
 
 import { publicarNota } from '../lib/instagram.js';
 import { adminRpc, SB_URL, SB_ANON } from '../lib/db.js';
+import { franjaDelDia, FRANJAS } from '../lib/franjas.js';
 
 const MACRO = ['macro', 'geo', 'policy', 'latam', 'semanal'];
 
@@ -25,6 +26,18 @@ export default async function handler(req, res) {
   const tipo = req.query?.tipo === 'markets' ? 'markets' : 'macro';
   const tags = tipo === 'markets' ? 'markets' : MACRO.join(',');
   try {
+    // ¿Esta franja es la elegida hoy? (las llamadas manuales con key pasan siempre)
+    const franja = parseInt(req.query?.h, 10);
+    if (franja && !req.query?.key) {
+      let stats = [];
+      try { stats = await adminRpc('admin_ig_franjas'); } catch { /* sin datos: horario por defecto */ }
+      const elegida = franjaDelDia(tipo, stats);
+      const ultima = FRANJAS[tipo][FRANJAS[tipo].length - 1];
+      // la última franja del día publica igual si la nota quedó pendiente
+      if (franja !== elegida && franja !== ultima) {
+        return res.status(200).json({ tipo, franja, elegida, publicado: false, motivo: 'no es la franja de hoy' });
+      }
+    }
     const q = `${SB_URL}/rest/v1/notes?select=*&tag=in.(${tags})&ig_publicado=is.null` +
               `&created_at=gte.${encodeURIComponent(inicioDelDiaArg())}&order=created_at.desc&limit=1`;
     const r = await fetch(q, { headers: { apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON } });
