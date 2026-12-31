@@ -198,7 +198,17 @@ Respondé EXACTAMENTE con este formato:
 ===SUBTITLE===
 (bajada de máximo 35 palabras con la tesis)
 ===BODY===
-(HTML con <p>, <h3> para secciones y <div class='key-stat'>dato clave</div> para cifras. Mínimo 5 párrafos.)`;
+(HTML con <p>, <h3> para secciones y <div class='key-stat'>dato clave</div> para cifras. Mínimo 5 párrafos.)
+===IG_GANCHO===
+(versión para Instagram, para alguien que NUNCA invirtió: una pregunta o frase corta sobre la empresa que despierte curiosidad, máximo 10 palabras, sin jerga. Ej: "¿Por qué todos hablan de Nvidia esta semana?")
+===IG_QUE_PASO===
+(qué está pasando con la empresa y su acción, contado como a un amigo que no sabe nada de finanzas: 2 o 3 oraciones cortas, máximo 45 palabras. Sin siglas ni términos técnicos sin explicar.)
+===IG_PALABRA===
+(un concepto financiero clave para entender el análisis, solo el término. Ej: "Balance trimestral", "CEDEAR", "Múltiplo P/E")
+===IG_DEFINICION===
+(qué significa ese término en palabras simples, con un ejemplo de la vida cotidiana: máximo 40 palabras)
+===IG_PARA_VOS===
+(por qué le puede interesar a una persona común —por ejemplo, que desde Argentina se puede tener una parte de esa empresa con un CEDEAR—: 2 oraciones, máximo 40 palabras. Prohibido recomendar comprar o vender.)`;
 
   const nota_repetida = esRepetida
     ? `\n\nATENCIÓN: ya publicamos un análisis de esta empresa hace ${emp.dias} días. Enfocá la nota en lo que CAMBIÓ desde entonces: movimiento del precio, resultados nuevos, cambios en el guidance o en el contexto del sector. No repitas la tesis anterior como si fuera nueva. Si de verdad no cambió nada relevante, decilo con franqueza y explicá por qué la tesis sigue en pie.`
@@ -220,8 +230,8 @@ Buscá noticias recientes de la empresa antes de escribir.${nota_repetida}`;
     },
     body: JSON.stringify({
       model: 'claude-sonnet-4-6',
-      max_tokens: 3500,
-      tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+      max_tokens: 3900,
+      tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }],
       system,
       messages: [{ role: 'user', content: user }]
     })
@@ -238,6 +248,12 @@ Buscá noticias recientes de la empresa antes de escribir.${nota_repetida}`;
     body:     extract(txt, 'BODY'),
     tag:      'markets'
   };
+  // Versión educativa para Instagram (misma respuesta, sin búsquedas extra)
+  const ig = {
+    gancho: extract(txt, 'IG_GANCHO'), que_paso: extract(txt, 'IG_QUE_PASO'), palabra: extract(txt, 'IG_PALABRA'),
+    definicion: extract(txt, 'IG_DEFINICION'), para_vos: extract(txt, 'IG_PARA_VOS')
+  };
+  if (ig.gancho && ig.que_paso && ig.para_vos) nota.ig = ig;
   if (!nota.title || !nota.body) return { ok: false, ticker: emp.t, reason: 'respuesta incompleta' };
   if (!AUTO_PUBLISH) nota.tag = 'borrador';
 

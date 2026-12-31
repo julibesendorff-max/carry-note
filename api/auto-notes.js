@@ -21,7 +21,6 @@
 // Instagram: después de publicar, arma el carrusel con la nota ya escrita
 // (sin volver a llamar a la IA) y lo sube solo. Ver lib/instagram.js.
 
-import { publicarNota } from '../lib/instagram.js';
 import { insertarNota } from '../lib/db.js';
 
 const AUTO_PUBLISH = true;
@@ -197,12 +196,8 @@ SI SÍ HAY ALGO, respondé con este formato exacto:
       } catch { /* el newsletter no debe romper la publicación */ }
     }
 
-    // Instagram: carrusel automático (no usa IA). Si falla, la nota igual queda publicada.
-    let instagram = { instagram: false };
-    if (AUTO_PUBLISH && guardada.id) {
-      try { instagram = await publicarNota(guardada); }
-      catch (e) { instagram = { instagram: false, error: String(e.message || e) }; }
-    }
+    // Instagram: lo publica /api/ig-cron a las 13 h (mejor horario), no al instante.
+    const instagram = { instagram: 'programado 13 h' };
 
     return res.status(200).json({
       published: true,

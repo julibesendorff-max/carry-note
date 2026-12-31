@@ -63,6 +63,10 @@
       "use": "@vercel/node"
     },
     {
+      "src": "api/ig-cron.js",
+      "use": "@vercel/node"
+    },
+    {
       "src": "api/admin.js",
       "use": "@vercel/node"
     },
@@ -115,6 +119,10 @@
     {
       "src": "/api/ig-publish",
       "dest": "/api/ig-publish.js"
+    },
+    {
+      "src": "/api/ig-cron",
+      "dest": "/api/ig-cron.js"
     },
     {
       "src": "/api/admin",
@@ -188,6 +196,14 @@
     {
       "path": "/api/auto-stocks",
       "schedule": "0 18 * * 1-5"
+    },
+    {
+      "path": "/api/ig-cron?tipo=macro",
+      "schedule": "0 16 * * 1-5"
+    },
+    {
+      "path": "/api/ig-cron?tipo=markets",
+      "schedule": "0 22 * * 1-5"
     }
   ]
 }
