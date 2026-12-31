@@ -105,7 +105,17 @@ SI SÍ HAY ALGO, respondé con este formato exacto:
 ===BODY===
 (HTML con <p> para párrafos, <h3> para subtítulos, y <div class='key-stat'>dato clave</div> para cifras importantes. Mínimo 5 párrafos. Arrancá con la tesis central, no con contexto genérico. Citá cifras concretas con su fuente. Cerrá con qué implica para el inversor argentino.)
 ===TAG===
-(uno solo de: macro, geo, markets, policy, latam)`;
+(uno solo de: macro, geo, markets, policy, latam)
+===IG_GANCHO===
+(versión para Instagram, para alguien que NUNCA invirtió: una pregunta o frase corta que despierte curiosidad, máximo 10 palabras, sin siglas ni jerga. Ej: "¿Por qué lo que pasa en EE.UU. afecta tu sueldo?")
+===IG_QUE_PASO===
+(qué pasó, contado como a un amigo que no sabe nada de finanzas: 2 o 3 oraciones cortas, máximo 45 palabras. Prohibido usar siglas o términos técnicos sin explicarlos en la misma oración.)
+===IG_PALABRA===
+(el concepto financiero clave para entender la noticia, solo el término. Ej: "Riesgo país", "Tasa de interés", "Reservas")
+===IG_DEFINICION===
+(qué significa ese término en palabras simples, con un ejemplo de la vida cotidiana: máximo 40 palabras)
+===IG_PARA_VOS===
+(qué significa esto para la plata de una persona común —sus ahorros, el dólar, los precios—: 2 oraciones, máximo 40 palabras. Sin recomendar comprar ni vender nada.)`;
 
   const userMsg = `Hoy es ${hoy}. Buscá las noticias macro y de mercados de las últimas 24-48 horas y decidí si hay algo que amerite una nota de Carry Note.${evitar}`;
 
@@ -119,7 +129,7 @@ SI SÍ HAY ALGO, respondé con este formato exacto:
       },
       body: JSON.stringify({
         model: MODELO,
-        max_tokens: 3000,
+        max_tokens: 3400,
         tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: MAX_BUSQUEDAS }],
         system,
         messages: [{ role: 'user', content: userMsg }]
@@ -149,6 +159,15 @@ SI SÍ HAY ALGO, respondé con este formato exacto:
       body: extract(txt, 'BODY'),
       tag: (extract(txt, 'TAG') || 'macro').toLowerCase().trim()
     };
+    // Versión educativa para el carrusel de Instagram (sale de la misma respuesta: no suma búsquedas)
+    const ig = {
+      gancho: extract(txt, 'IG_GANCHO'),
+      que_paso: extract(txt, 'IG_QUE_PASO'),
+      palabra: extract(txt, 'IG_PALABRA'),
+      definicion: extract(txt, 'IG_DEFINICION'),
+      para_vos: extract(txt, 'IG_PARA_VOS')
+    };
+    if (ig.gancho && ig.que_paso && ig.para_vos) note.ig = ig;
 
     if (!note.title || !note.body) {
       return res.status(200).json({ published: false, reason: 'respuesta incompleta del modelo' });

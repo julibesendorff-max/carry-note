@@ -33,9 +33,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// node_modules/tiny-inflate/index.js
+// ../cjs/node_modules/tiny-inflate/index.js
 var require_tiny_inflate = __commonJS({
-  "node_modules/tiny-inflate/index.js"(exports2, module2) {
+  "../cjs/node_modules/tiny-inflate/index.js"(exports2, module2) {
     var TINF_OK = 0;
     var TINF_DATA_ERROR = -3;
     function Tree() {
@@ -276,9 +276,9 @@ var require_tiny_inflate = __commonJS({
   }
 });
 
-// node_modules/unicode-trie/swap.js
+// ../cjs/node_modules/unicode-trie/swap.js
 var require_swap = __commonJS({
-  "node_modules/unicode-trie/swap.js"(exports2, module2) {
+  "../cjs/node_modules/unicode-trie/swap.js"(exports2, module2) {
     var isBigEndian = new Uint8Array(new Uint32Array([305419896]).buffer)[0] === 18;
     var swap = (b, n, m2) => {
       let i = b[n];
@@ -303,9 +303,9 @@ var require_swap = __commonJS({
   }
 });
 
-// node_modules/unicode-trie/index.js
+// ../cjs/node_modules/unicode-trie/index.js
 var require_unicode_trie = __commonJS({
-  "node_modules/unicode-trie/index.js"(exports2, module2) {
+  "../cjs/node_modules/unicode-trie/index.js"(exports2, module2) {
     var inflate = require_tiny_inflate();
     var { swap32LE } = require_swap();
     var SHIFT_1 = 6 + 5;
@@ -375,9 +375,9 @@ var require_unicode_trie = __commonJS({
   }
 });
 
-// node_modules/base64-js/lib/b64.js
+// ../cjs/node_modules/base64-js/lib/b64.js
 var require_b64 = __commonJS({
-  "node_modules/base64-js/lib/b64.js"(exports2) {
+  "../cjs/node_modules/base64-js/lib/b64.js"(exports2) {
     var lookup = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     (function(exports3) {
       "use strict";
@@ -468,9 +468,9 @@ var require_b64 = __commonJS({
   }
 });
 
-// node_modules/postcss-value-parser/lib/parse.js
+// ../cjs/node_modules/postcss-value-parser/lib/parse.js
 var require_parse = __commonJS({
-  "node_modules/postcss-value-parser/lib/parse.js"(exports2, module2) {
+  "../cjs/node_modules/postcss-value-parser/lib/parse.js"(exports2, module2) {
     var openParentheses = "(".charCodeAt(0);
     var closeParentheses = ")".charCodeAt(0);
     var singleQuote = "'".charCodeAt(0);
@@ -718,9 +718,9 @@ var require_parse = __commonJS({
   }
 });
 
-// node_modules/postcss-value-parser/lib/walk.js
+// ../cjs/node_modules/postcss-value-parser/lib/walk.js
 var require_walk = __commonJS({
-  "node_modules/postcss-value-parser/lib/walk.js"(exports2, module2) {
+  "../cjs/node_modules/postcss-value-parser/lib/walk.js"(exports2, module2) {
     module2.exports = function walk(nodes, cb, bubble) {
       var i, max, node, result;
       for (i = 0, max = nodes.length; i < max; i += 1) {
@@ -739,9 +739,9 @@ var require_walk = __commonJS({
   }
 });
 
-// node_modules/postcss-value-parser/lib/stringify.js
+// ../cjs/node_modules/postcss-value-parser/lib/stringify.js
 var require_stringify = __commonJS({
-  "node_modules/postcss-value-parser/lib/stringify.js"(exports2, module2) {
+  "../cjs/node_modules/postcss-value-parser/lib/stringify.js"(exports2, module2) {
     function stringifyNode(node, custom) {
       var type = node.type;
       var value = node.value;
@@ -782,9 +782,9 @@ var require_stringify = __commonJS({
   }
 });
 
-// node_modules/postcss-value-parser/lib/unit.js
+// ../cjs/node_modules/postcss-value-parser/lib/unit.js
 var require_unit = __commonJS({
-  "node_modules/postcss-value-parser/lib/unit.js"(exports2, module2) {
+  "../cjs/node_modules/postcss-value-parser/lib/unit.js"(exports2, module2) {
     var minus = "-".charCodeAt(0);
     var plus = "+".charCodeAt(0);
     var dot = ".".charCodeAt(0);
@@ -869,9 +869,9 @@ var require_unit = __commonJS({
   }
 });
 
-// node_modules/postcss-value-parser/lib/index.js
+// ../cjs/node_modules/postcss-value-parser/lib/index.js
 var require_lib = __commonJS({
-  "node_modules/postcss-value-parser/lib/index.js"(exports2, module2) {
+  "../cjs/node_modules/postcss-value-parser/lib/index.js"(exports2, module2) {
     var parse = require_parse();
     var walk = require_walk();
     var stringify = require_stringify();
@@ -896,9 +896,9 @@ var require_lib = __commonJS({
   }
 });
 
-// node_modules/camelize/index.js
+// ../cjs/node_modules/camelize/index.js
 var require_camelize = __commonJS({
-  "node_modules/camelize/index.js"(exports2, module2) {
+  "../cjs/node_modules/camelize/index.js"(exports2, module2) {
     "use strict";
     module2.exports = function(obj) {
       if (typeof obj === "string") {
@@ -968,9 +968,9 @@ var require_camelize = __commonJS({
   }
 });
 
-// node_modules/css-color-keywords/colors.json
+// ../cjs/node_modules/css-color-keywords/colors.json
 var require_colors = __commonJS({
-  "node_modules/css-color-keywords/colors.json"(exports2, module2) {
+  "../cjs/node_modules/css-color-keywords/colors.json"(exports2, module2) {
     module2.exports = {
       black: "#000000",
       silver: "#c0c0c0",
@@ -1122,17 +1122,17 @@ var require_colors = __commonJS({
   }
 });
 
-// node_modules/css-color-keywords/index.js
+// ../cjs/node_modules/css-color-keywords/index.js
 var require_css_color_keywords = __commonJS({
-  "node_modules/css-color-keywords/index.js"(exports2, module2) {
+  "../cjs/node_modules/css-color-keywords/index.js"(exports2, module2) {
     "use strict";
     module2.exports = require_colors();
   }
 });
 
-// node_modules/css-to-react-native/index.js
+// ../cjs/node_modules/css-to-react-native/index.js
 var require_css_to_react_native = __commonJS({
-  "node_modules/css-to-react-native/index.js"(exports2) {
+  "../cjs/node_modules/css-to-react-native/index.js"(exports2) {
     "use strict";
     Object.defineProperty(exports2, "__esModule", {
       value: true
@@ -1843,9 +1843,9 @@ var require_css_to_react_native = __commonJS({
   }
 });
 
-// node_modules/css-background-parser/index.js
+// ../cjs/node_modules/css-background-parser/index.js
 var require_css_background_parser = __commonJS({
-  "node_modules/css-background-parser/index.js"(exports2, module2) {
+  "../cjs/node_modules/css-background-parser/index.js"(exports2, module2) {
     (function(exports3) {
       function BackgroundList(backgrounds) {
         if (!(this instanceof BackgroundList)) {
@@ -1973,9 +1973,9 @@ var require_css_background_parser = __commonJS({
   }
 });
 
-// node_modules/css-box-shadow/index.js
+// ../cjs/node_modules/css-box-shadow/index.js
 var require_css_box_shadow = __commonJS({
-  "node_modules/css-box-shadow/index.js"(exports2, module2) {
+  "../cjs/node_modules/css-box-shadow/index.js"(exports2, module2) {
     var VALUES_REG = /,(?![^\(]*\))/;
     var PARTS_REG = /\s(?![^(]*\))/;
     var LENGTH_REG = /^[0-9]+[a-zA-Z%]+?$/;
@@ -2029,9 +2029,9 @@ var require_css_box_shadow = __commonJS({
   }
 });
 
-// node_modules/color-name/index.js
+// ../cjs/node_modules/color-name/index.js
 var require_color_name = __commonJS({
-  "node_modules/color-name/index.js"(exports2, module2) {
+  "../cjs/node_modules/color-name/index.js"(exports2, module2) {
     "use strict";
     module2.exports = {
       "aliceblue": [240, 248, 255],
@@ -2186,9 +2186,9 @@ var require_color_name = __commonJS({
   }
 });
 
-// node_modules/hex-rgb/index.js
+// ../cjs/node_modules/hex-rgb/index.js
 var require_hex_rgb = __commonJS({
-  "node_modules/hex-rgb/index.js"(exports2, module2) {
+  "../cjs/node_modules/hex-rgb/index.js"(exports2, module2) {
     "use strict";
     var hexCharacters = "a-f\\d";
     var match3or4Hex = `#?[${hexCharacters}]{3}[${hexCharacters}]?`;
@@ -2229,9 +2229,9 @@ var require_hex_rgb = __commonJS({
   }
 });
 
-// node_modules/parse-css-color/dist/index.cjs.js
+// ../cjs/node_modules/parse-css-color/dist/index.cjs.js
 var require_index_cjs = __commonJS({
-  "node_modules/parse-css-color/dist/index.cjs.js"(exports2, module2) {
+  "../cjs/node_modules/parse-css-color/dist/index.cjs.js"(exports2, module2) {
     "use strict";
     function _interopDefault(ex) {
       return ex && typeof ex === "object" && "default" in ex ? ex["default"] : ex;
@@ -2361,9 +2361,9 @@ $
   }
 });
 
-// node_modules/escape-html/index.js
+// ../cjs/node_modules/escape-html/index.js
 var require_escape_html = __commonJS({
-  "node_modules/escape-html/index.js"(exports2, module2) {
+  "../cjs/node_modules/escape-html/index.js"(exports2, module2) {
     "use strict";
     var matchHtmlRegExp = /["'&<>]/;
     module2.exports = escapeHtml;
@@ -2408,9 +2408,9 @@ var require_escape_html = __commonJS({
   }
 });
 
-// node_modules/@shuding/opentype.js/dist/opentype.js
+// ../cjs/node_modules/@shuding/opentype.js/dist/opentype.js
 var require_opentype = __commonJS({
-  "node_modules/@shuding/opentype.js/dist/opentype.js"(exports2, module2) {
+  "../cjs/node_modules/@shuding/opentype.js/dist/opentype.js"(exports2, module2) {
     (function(global, factory) {
       typeof exports2 === "object" && typeof module2 !== "undefined" ? factory(exports2) : typeof define === "function" && define.amd ? define(["exports"], factory) : (global = global || self, factory(global.opentype = {}));
     })(exports2, function(exports3) {
@@ -11543,10 +11543,10 @@ var require_opentype = __commonJS({
   }
 });
 
-// node_modules/yoga-wasm-web/dist/wrapAsm-f766f97f.js
+// ../cjs/node_modules/yoga-wasm-web/dist/wrapAsm-f766f97f.js
 var YGEnums, ALIGN_AUTO, ALIGN_FLEX_START, ALIGN_CENTER, ALIGN_FLEX_END, ALIGN_STRETCH, ALIGN_BASELINE, ALIGN_SPACE_BETWEEN, ALIGN_SPACE_AROUND, DIMENSION_WIDTH, DIMENSION_HEIGHT, DIRECTION_INHERIT, DIRECTION_LTR, DIRECTION_RTL, DISPLAY_FLEX, DISPLAY_NONE, EDGE_LEFT, EDGE_TOP, EDGE_RIGHT, EDGE_BOTTOM, EDGE_START, EDGE_END, EDGE_HORIZONTAL, EDGE_VERTICAL, EDGE_ALL, EXPERIMENTAL_FEATURE_WEB_FLEX_BASIS, EXPERIMENTAL_FEATURE_ABSOLUTE_PERCENTAGE_AGAINST_PADDING_EDGE, EXPERIMENTAL_FEATURE_FIX_ABSOLUTE_TRAILING_COLUMN_MARGIN, FLEX_DIRECTION_COLUMN, FLEX_DIRECTION_COLUMN_REVERSE, FLEX_DIRECTION_ROW, FLEX_DIRECTION_ROW_REVERSE, GUTTER_COLUMN, GUTTER_ROW, GUTTER_ALL, JUSTIFY_FLEX_START, JUSTIFY_CENTER, JUSTIFY_FLEX_END, JUSTIFY_SPACE_BETWEEN, JUSTIFY_SPACE_AROUND, JUSTIFY_SPACE_EVENLY, LOG_LEVEL_ERROR, LOG_LEVEL_WARN, LOG_LEVEL_INFO, LOG_LEVEL_DEBUG, LOG_LEVEL_VERBOSE, LOG_LEVEL_FATAL, MEASURE_MODE_UNDEFINED, MEASURE_MODE_EXACTLY, MEASURE_MODE_AT_MOST, NODE_TYPE_DEFAULT, NODE_TYPE_TEXT, OVERFLOW_VISIBLE, OVERFLOW_HIDDEN, OVERFLOW_SCROLL, POSITION_TYPE_STATIC, POSITION_TYPE_RELATIVE, POSITION_TYPE_ABSOLUTE, PRINT_OPTIONS_LAYOUT, PRINT_OPTIONS_STYLE, PRINT_OPTIONS_CHILDREN, UNIT_UNDEFINED, UNIT_POINT, UNIT_PERCENT, UNIT_AUTO, WRAP_NO_WRAP, WRAP_WRAP, WRAP_WRAP_REVERSE, wrapAsm;
 var init_wrapAsm_f766f97f = __esm({
-  "node_modules/yoga-wasm-web/dist/wrapAsm-f766f97f.js"() {
+  "../cjs/node_modules/yoga-wasm-web/dist/wrapAsm-f766f97f.js"() {
     YGEnums = {};
     ALIGN_AUTO = YGEnums.ALIGN_AUTO = 0;
     ALIGN_FLEX_START = YGEnums.ALIGN_FLEX_START = 1;
@@ -11661,7 +11661,7 @@ var init_wrapAsm_f766f97f = __esm({
   }
 });
 
-// node_modules/yoga-wasm-web/dist/asm.js
+// ../cjs/node_modules/yoga-wasm-web/dist/asm.js
 var asm_exports = {};
 __export(asm_exports, {
   ALIGN_AUTO: () => ALIGN_AUTO,
@@ -11738,7 +11738,7 @@ function asm() {
 }
 var yoga;
 var init_asm = __esm({
-  "node_modules/yoga-wasm-web/dist/asm.js"() {
+  "../cjs/node_modules/yoga-wasm-web/dist/asm.js"() {
     init_wrapAsm_f766f97f();
     init_wrapAsm_f766f97f();
     yoga = (() => {
@@ -17604,9 +17604,9 @@ var init_asm = __esm({
   }
 });
 
-// node_modules/jpeg-js/lib/encoder.js
+// ../cjs/node_modules/jpeg-js/lib/encoder.js
 var require_encoder = __commonJS({
-  "node_modules/jpeg-js/lib/encoder.js"(exports2, module2) {
+  "../cjs/node_modules/jpeg-js/lib/encoder.js"(exports2, module2) {
     var btoa2 = btoa2 || function(buf) {
       return Buffer.from(buf).toString("base64");
     };
@@ -18681,9 +18681,9 @@ var require_encoder = __commonJS({
   }
 });
 
-// node_modules/jpeg-js/lib/decoder.js
+// ../cjs/node_modules/jpeg-js/lib/decoder.js
 var require_decoder = __commonJS({
-  "node_modules/jpeg-js/lib/decoder.js"(exports2, module2) {
+  "../cjs/node_modules/jpeg-js/lib/decoder.js"(exports2, module2) {
     var JpegImage = function jpegImage() {
       "use strict";
       var dctZigZag = new Int32Array([
@@ -19743,9 +19743,9 @@ var require_decoder = __commonJS({
   }
 });
 
-// node_modules/jpeg-js/index.js
+// ../cjs/node_modules/jpeg-js/index.js
 var require_jpeg_js = __commonJS({
-  "node_modules/jpeg-js/index.js"(exports2, module2) {
+  "../cjs/node_modules/jpeg-js/index.js"(exports2, module2) {
     var encode = require_encoder();
     var decode = require_decoder();
     module2.exports = {
@@ -19765,7 +19765,7 @@ module.exports = __toCommonJS(ig_image_src_exports);
 var import_fs = __toESM(require("fs"));
 var import_path = __toESM(require("path"));
 
-// node_modules/linebreak/dist/module.mjs
+// ../cjs/node_modules/linebreak/dist/module.mjs
 var import_unicode_trie = __toESM(require_unicode_trie(), 1);
 var import_base64_js = __toESM(require_b64(), 1);
 var $557adaaeb0c7885f$exports = {};
@@ -21089,7 +21089,7 @@ var $557adaaeb0c7885f$var$LineBreaker = class {
 };
 $557adaaeb0c7885f$exports = $557adaaeb0c7885f$var$LineBreaker;
 
-// node_modules/satori/dist/index.js
+// ../cjs/node_modules/satori/dist/index.js
 var import_css_to_react_native = __toESM(require_css_to_react_native(), 1);
 var import_css_background_parser = __toESM(require_css_background_parser(), 1);
 var import_css_box_shadow = __toESM(require_css_box_shadow(), 1);
@@ -21098,7 +21098,7 @@ var import_postcss_value_parser = __toESM(require_lib(), 1);
 var import_css_to_react_native2 = __toESM(require_css_to_react_native(), 1);
 var import_escape_html = __toESM(require_escape_html(), 1);
 
-// node_modules/css-gradient-parser/dist/index.js
+// ../cjs/node_modules/css-gradient-parser/dist/index.js
 function c(e, o = ",") {
   let t = [], n = 0, i = 0;
   o = new RegExp(o);
@@ -21154,7 +21154,7 @@ function S(e) {
   return /(circle|ellipse|at)/.test(e) ? false : /^(rgba?|hwb|hsl|lab|lch|oklab|color|#|[a-zA-Z]+)/.test(e);
 }
 
-// node_modules/satori/dist/index.js
+// ../cjs/node_modules/satori/dist/index.js
 var import_parse_css_color2 = __toESM(require_index_cjs(), 1);
 var import_css_to_react_native3 = __toESM(require_css_to_react_native(), 1);
 var import_opentype = __toESM(require_opentype(), 1);
@@ -25912,8 +25912,22 @@ function piezas(note) {
     bajada: recortar(limpiar(note.subtitle || ""), 200),
     dato: recortar(stat ? limpiar(stat[1]) : parrafos[1] || parrafos[0] || "", 160),
     cierre: recortar(parrafos[parrafos.length - 1] || "", 300),
-    tag: (note.tag || "macro").toLowerCase()
+    tag: (note.tag || "macro").toLowerCase(),
+    ig: igSimple(note.ig)
   };
+}
+function igSimple(ig) {
+  if (!ig) return null;
+  if (typeof ig === "string") {
+    try {
+      ig = JSON.parse(ig);
+    } catch {
+      return null;
+    }
+  }
+  const g2 = (k2) => recortar(limpiar(ig[k2] || ""), { gancho: 90, que_paso: 280, palabra: 40, definicion: 260, para_vos: 260 }[k2]);
+  const r = { gancho: g2("gancho"), que_paso: g2("que_paso"), palabra: g2("palabra"), definicion: g2("definicion"), para_vos: g2("para_vos") };
+  return r.gancho && r.que_paso && r.para_vos ? r : null;
 }
 var ETIQUETAS = { macro: "Macro", geo: "Geopol\xEDtica", markets: "Mercados", policy: "Pol\xEDtica econ\xF3mica", latam: "Latinoam\xE9rica", semanal: "Resumen semanal" };
 var C = { fondo: "#080f20", panel: "#141e36", blanco: "#ffffff", gris: "#96a2b9", coral: "#e87054", verde: "#34c778" };
@@ -25936,6 +25950,32 @@ function marco(n, contenido) {
 }
 function placa(n, p) {
   const tam = (s, base) => s.length > 70 ? base * 0.78 : s.length > 45 ? base * 0.9 : base;
+  const et = (t, mb = 30) => h2("div", { fontSize: 30, fontWeight: 700, color: C.coral, letterSpacing: 4, marginBottom: mb }, t);
+  if (p.ig) {
+    const ig = p.ig;
+    if (n === 1) return marco(1, [
+      et("LO QUE PAS\xD3 HOY", 28),
+      h2("div", { fontSize: tam(ig.gancho, 88), fontWeight: 900, lineHeight: 1.08 }, ig.gancho),
+      h2("div", { fontSize: ig.que_paso.length > 200 ? 36 : 40, color: C.gris, lineHeight: 1.4, marginTop: 44 }, ig.que_paso)
+    ]);
+    if (n === 2) return marco(2, ig.palabra ? [
+      et("LA PALABRA DEL D\xCDA", 36),
+      h2("div", { fontSize: ig.palabra.length > 22 ? 70 : 88, fontWeight: 900, color: C.verde, lineHeight: 1.05, marginBottom: 40 }, ig.palabra),
+      h2("div", { background: C.panel, borderRadius: 32, padding: "48px 56px" }, [
+        h2("div", { fontSize: ig.definicion.length > 190 ? 38 : 44, lineHeight: 1.4, fontWeight: 700 }, ig.definicion)
+      ])
+    ] : [
+      et("EL DATO", 36),
+      h2("div", { background: C.panel, borderRadius: 32, padding: "56px 60px", borderLeft: `10px solid ${C.verde}` }, [
+        h2("div", { fontSize: tam(p.dato, 64), fontWeight: 900, lineHeight: 1.18 }, p.dato)
+      ])
+    ]);
+    return marco(3, [
+      et("\xBFY A M\xCD QU\xC9?", 30),
+      h2("div", { fontSize: ig.para_vos.length > 190 ? 42 : 48, lineHeight: 1.4, fontWeight: 700 }, ig.para_vos),
+      h2("div", { marginTop: 56, alignSelf: "flex-start", background: C.blanco, color: C.fondo, borderRadius: 60, padding: "22px 44px", fontSize: 34, fontWeight: 900 }, "Aprend\xE9 m\xE1s en thecarrynote.com")
+    ]);
+  }
   if (n === 1) return marco(1, [
     h2("div", { fontSize: 30, fontWeight: 700, color: C.coral, letterSpacing: 4, marginBottom: 28 }, (ETIQUETAS[p.tag] || "An\xE1lisis").toUpperCase()),
     h2("div", { fontSize: tam(p.titulo, 92), fontWeight: 900, lineHeight: 1.08 }, p.titulo),
